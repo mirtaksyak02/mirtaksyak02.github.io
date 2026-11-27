@@ -8,16 +8,20 @@
     <script src="hls.min.v1.5.8.js"></script>
 </head>
 <body>
-cat << 'EOF' | sudo tee /usr/share/applications/lzdoom.desktop
-[Desktop Entry]
-Name=LZDoom
-Comment=Doom source port
-Exec=bash -c "xfconf-query -c xfwm4 -p /general/use_compositing -s false && sleep 0.3 && lzdoom; xfconf-query -c xfwm4 -p /general/use_compositing -s true"
-Icon=applications-games
-Terminal=false
-Type=Application
-Categories=Game;ActionGame;
-EOF
+cat << 'EOF' | sudo tee /etc/systemd/system/cpu-performance.service<br>
+[Unit]<br>
+Description=Set CPU governor to performance<br>
+After=multi-user.target<br>
+ <br>
+[Service]<br>
+Type=oneshot<br>
+ExecStart=/bin/bash -c "echo performance | tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor"<br>
+ <br>
+[Install]<br>
+WantedBy=multi-user.target<br>
+EOF<br>
+sudo systemctl enable --now cpu-performance.service<br>
+
     
     <div class="player-container">
         <h1 id="page-title">RARETENOR</h1>
