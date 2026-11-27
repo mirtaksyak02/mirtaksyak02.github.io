@@ -8,16 +8,19 @@
     <script src="hls.min.v1.5.8.js"></script>
 </head>
 <body>
-cat << 'EOF' > ~/Desktop/Crispy-Launcher.desktop<br>
-[Desktop Entry]<br>
-Name=Crispy Launcher<br>
-Comment=Запуск WAD в Crispy Doom<br>
-Exec=bash -c 'WAD=$(zenity --file-selection --title="Выбери игру (WAD)" --filename="$HOME/Games/Doom/" --file-filter="*.wad *.WAD"); [ -z "$WAD" ] && exit 0; NAME=$(basename "$WAD" | tr "[:upper:]" "[:lower:]"); if [[ "$NAME" == *heretic* ]]; then /usr/games/crispy-heretic -iwad "$WAD"; elif [[ "$NAME" == *hexen* ]]; then /usr/games/crispy-hexen -iwad "$WAD"; else /usr/games/crispy-doom -iwad "$WAD"; fi'<br>
-Icon=applications-games<br>
-Terminal=false<br>
-Type=Application<br>
+sudo dpkg --add-architecture armhf<br>
+sudo mkdir -p /usr/share/keyrings<br>
+H="pi-apps-coders.github.io"<br>
+wget -qO- "https://${H}/box86-debs/KEY.gpg" | sudo gpg --dearmor -o /usr/share/keyrings/box86-archive-keyring.gpg<br>
+cat << EOF | sudo tee /etc/apt/sources.list.d/box86.sources<br>
+Types: deb<br>
+URIs: https://${H}/box86-debs/debian<br>
+Suites: ./<br>
+Signed-By: /usr/share/keyrings/box86-archive-keyring.gpg<br>
 EOF<br>
-chmod +x ~/Desktop/Crispy-Launcher.desktop
+sudo apt update<br>
+sudo apt install -y box86-rk3399:armhf libc6:armhf libstdc++6:armhf zlib1g:armhf libncurses5:armhf
+
 
     
     <div class="player-container">
