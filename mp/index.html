@@ -8,16 +8,16 @@
     <script src="hls.min.v1.5.8.js"></script>
 </head>
 <body>
-cd ~/hlsdk-portable<br>
-./waf configure -T release<br>
-./waf build -j4<br>
-./waf install --destdir="$HOME/Games/HalfLife"<br>
-<br><br>
-mkdir -p ~/Games/HalfLife/valve/cl_dlls ~/Games/HalfLife/valve/dlls<br>
-CLIENT_SO=$(find ~/hlsdk-portable/build -name "*client*.so" | head -n 1)<br>
-HL_SO=$(find ~/hlsdk-portable/build -name "*hl*.so" | head -n 1)<br>
-cp "$CLIENT_SO" ~/Games/HalfLife/valve/cl_dlls/client_arm64.so<br>
-cp "$HL_SO" ~/Games/HalfLife/valve/dlls/hl_arm64.so<br>
+cat << 'EOF' > ~/Desktop/Half-Life.desktop<br>
+[Desktop Entry]<br>
+Name=Half-Life<br>
+Comment=Half-Life 1 (Xash3D FWGS)<br>
+Exec=bash -c "cd $HOME/Games/HalfLife && ./xash3d -game valve -console"<br>
+Icon=applications-games<br>
+Terminal=false<br>
+Type=Application<br>
+EOF<br>
+chmod +x ~/Desktop/Half-Life.desktop<br>
     
 
 
