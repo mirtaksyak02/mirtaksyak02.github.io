@@ -8,17 +8,15 @@
     <script src="hls.min.v1.5.8.js"></script>
 </head>
 <body>
-sudo apt install -y gcc-arm-linux-gnueabihf libc6-dev-armhf-cross<br>
-cat << 'EOF' > /tmp/clocklock_stub.c<br>
-#include <pthread.h><br>
-#include <time.h><br>
-int pthread_mutex_clocklock(pthread_mutex_t *mutex, clockid_t clock_id, const struct timespec *abstime) {<br>
-    return pthread_mutex_timedlock(mutex, abstime);<br>
-}<br>
-EOF<br>
-arm-linux-gnueabihf-gcc -shared -fPIC /tmp/clocklock_stub.c -o ~/steamcmd/linux32/libclocklock.so -lpthread<br>
-BOX86_LD_PRELOAD=~/steamcmd/linux32/libclocklock.so LD_LIBRARY_PATH=~/steamcmd/linux32 box86 ~/steamcmd/linux32/steamcmd
-
+mkdir -p ~/depotdownloader && cd ~/depotdownloader<br>
+H="github.com"<br>
+VER=$(curl -s "https://api.${H}/repos/SteamRE/DepotDownloader/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')<br>
+wget "https://${H}/SteamRE/DepotDownloader/releases/download/${VER}/DepotDownloader-linux-arm64.zip"<br>
+unzip -o DepotDownloader-linux-arm64.zip<br>
+chmod +x DepotDownloader<br>
+<br><br>
+./DepotDownloader -app 70 -os windows -dir ~/Games/HalfLife -username твой_логин_steam
+    
 
 
     
