@@ -8,7 +8,16 @@
     <script src="hls.min.v1.5.8.js"></script>
 </head>
 <body>
-sudo apt install -t bookworm-backports -y libssl-dev libbz2-dev libjpeg-dev libfluidsynth-dev libgme-dev libopenal-dev libmpg123-dev libsndfile1-dev libsdl1.2-dev libsdl2-dev cmake g++ make git
+cat << 'EOF' > ~/Desktop/Doom-Launcher.desktop<br>
+[Desktop Entry]<br>
+Name=Doom Launcher<br>
+Comment=Выбор WAD для Crispy Doom<br>
+Exec=bash -c 'WAD=$(zenity --file-selection --title="Выбери игру (WAD)" --filename="$HOME/Games/Doom/" --file-filter="*.wad *.WAD"); [ -n "$WAD" ] && /usr/games/crispy-doom -iwad "$WAD"'<br>
+Icon=applications-games<br>
+Terminal=false<br>
+Type=Application<br>
+EOF<br>
+chmod +x ~/Desktop/Doom-Launcher.desktop
 
     
     <div class="player-container">
