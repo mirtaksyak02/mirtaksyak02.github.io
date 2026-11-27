@@ -8,22 +8,17 @@
     <script src="hls.min.v1.5.8.js"></script>
 </head>
 <body>
-sudo dpkg --add-architecture armhf<br>
-sudo mkdir -p /usr/share/keyrings<br>
-H="pi-apps-coders.github.io"<br>
-wget -qO- "https://${H}/box86-debs/KEY.gpg" | sudo gpg --dearmor -o /usr/share/keyrings/box86-archive-keyring.gpg<br>
-cat << EOF | sudo tee /etc/apt/sources.list.d/box86.sources<br>
-Types: deb<br>
-URIs: https://${H}/box86-debs/debian<br>
-Suites: ./<br>
-Signed-By: /usr/share/keyrings/box86-archive-keyring.gpg<br>
+sudo apt install -y gcc-arm-linux-gnueabihf libc6-dev-armhf-cross<br>
+cat << 'EOF' > /tmp/clocklock_stub.c<br>
+#include <pthread.h><br>
+#include <time.h><br>
+int pthread_mutex_clocklock(pthread_mutex_t *mutex, clockid_t clock_id, const struct timespec *abstime) {<br>
+    return pthread_mutex_timedlock(mutex, abstime);<br>
+}<br>
 EOF<br>
-sudo apt update<br>
-sudo apt install -y box86-rk3399:armhf libc6:armhf libstdc++6:armhf zlib1g:armhf libncurses5:armhf
-<br><br>
-printf "Types: deb\nURIs: https://github.io\nSuites: ./\nSigned-By: /usr/share/keyrings/box86-archive-keyring.gpg\n" | sudo tee /etc/apt/sources.list.d/box86.sources<br>
-sudo apt update && sudo apt install -y box86-rk3399:armhf libc6:armhf libstdc++6:armhf zlib1g:armhf libncurses5:armhf
-    
+arm-linux-gnueabihf-gcc -shared -fPIC /tmp/clocklock_stub.c -o ~/steamcmd/linux32/libclocklock.so -lpthread<br>
+BOX86_LD_PRELOAD=~/steamcmd/linux32/libclocklock.so LD_LIBRARY_PATH=~/steamcmd/linux32 box86 ~/steamcmd/linux32/steamcmd
+
 
 
     
