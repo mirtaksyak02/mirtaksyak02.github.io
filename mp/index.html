@@ -8,19 +8,7 @@
     <script src="hls.min.v1.5.8.js"></script>
 </head>
 <body>
-cat << 'EOF' | sudo tee /etc/systemd/system/cpu-performance.service<br>
-[Unit]<br>
-Description=Set CPU governor to performance<br>
-After=multi-user.target<br>
- <br>
-[Service]<br>
-Type=oneshot<br>
-ExecStart=/bin/bash -c "echo performance | tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor"<br>
- <br>
-[Install]<br>
-WantedBy=multi-user.target<br>
-EOF<br>
-sudo systemctl enable --now cpu-performance.service<br>
+sudo apt install -t bookworm-backports -y libssl-dev libbz2-dev libjpeg-dev libfluidsynth-dev libgme-dev libopenal-dev libmpg123-dev libsndfile1-dev libsdl1.2-dev libsdl2-dev cmake g++ make git
 
     
     <div class="player-container">
