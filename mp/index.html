@@ -8,7 +8,16 @@
     <script src="hls.min.v1.5.8.js"></script>
 </head>
 <body>
-sudo sed -i 's|^Exec=.*|Exec=bash -c "xfconf-query -c xfwm4 -p /general/use_compositing -s false; lzdoom; xfconf-query -c xfwm4 -p /general/use_compositing -s true"|' /usr/share/applications/lzdoom.desktop
+cat << 'EOF' | sudo tee /usr/share/applications/lzdoom.desktop
+[Desktop Entry]
+Name=LZDoom
+Comment=Doom source port
+Exec=bash -c "xfconf-query -c xfwm4 -p /general/use_compositing -s false && sleep 0.3 && lzdoom; xfconf-query -c xfwm4 -p /general/use_compositing -s true"
+Icon=applications-games
+Terminal=false
+Type=Application
+Categories=Game;ActionGame;
+EOF
     
     <div class="player-container">
         <h1 id="page-title">RARETENOR</h1>
