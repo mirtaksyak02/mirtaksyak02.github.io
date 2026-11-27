@@ -8,14 +8,16 @@
     <script src="hls.min.v1.5.8.js"></script>
 </head>
 <body>
-mkdir -p ~/depotdownloader && cd ~/depotdownloader<br>
-H="github.com"<br>
-VER=$(curl -s "https://api.${H}/repos/SteamRE/DepotDownloader/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')<br>
-wget "https://${H}/SteamRE/DepotDownloader/releases/download/${VER}/DepotDownloader-linux-arm64.zip"<br>
-unzip -o DepotDownloader-linux-arm64.zip<br>
-chmod +x DepotDownloader<br>
+cd ~/hlsdk-portable<br>
+./waf configure -T release<br>
+./waf build -j4<br>
+./waf install --destdir="$HOME/Games/HalfLife"<br>
 <br><br>
-./DepotDownloader -app 70 -os windows -dir ~/Games/HalfLife -username твой_логин_steam
+mkdir -p ~/Games/HalfLife/valve/cl_dlls ~/Games/HalfLife/valve/dlls<br>
+CLIENT_SO=$(find ~/hlsdk-portable/build -name "*client*.so" | head -n 1)<br>
+HL_SO=$(find ~/hlsdk-portable/build -name "*hl*.so" | head -n 1)<br>
+cp "$CLIENT_SO" ~/Games/HalfLife/valve/cl_dlls/client_arm64.so<br>
+cp "$HL_SO" ~/Games/HalfLife/valve/dlls/hl_arm64.so<br>
     
 
 
