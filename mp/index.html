@@ -20,8 +20,13 @@ Signed-By: /usr/share/keyrings/box86-archive-keyring.gpg<br>
 EOF<br>
 sudo apt update<br>
 sudo apt install -y box86-rk3399:armhf libc6:armhf libstdc++6:armhf zlib1g:armhf libncurses5:armhf
+<br><br>
+printf "Types: deb\nURIs: https://github.io\nSuites: ./\nSigned-By: /usr/share/keyrings/box86-archive-keyring.gpg\n" | sudo tee /etc/apt/sources.list.d/box86.sources<br>
+sudo apt update && sudo apt install -y box86-rk3399:armhf libc6:armhf libstdc++6:armhf zlib1g:armhf libncurses5:armhf
+    
 
 
+    
     
     <div class="player-container">
         <h1 id="page-title">RARETENOR</h1>
