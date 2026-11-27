@@ -8,7 +8,8 @@
     <script src="hls.min.v1.5.8.js"></script>
 </head>
 <body>
-
+sudo sed -i 's|^Exec=.*|Exec=bash -c "xfconf-query -c xfwm4 -p /general/use_compositing -s false; lzdoom; xfconf-query -c xfwm4 -p /general/use_compositing -s true"|' /usr/share/applications/lzdoom.desktop
+    
     <div class="player-container">
         <h1 id="page-title">RARETENOR</h1>
         
