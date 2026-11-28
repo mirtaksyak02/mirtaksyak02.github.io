@@ -4,25 +4,10 @@
 
 1<br>
 
-mkdir -p ~/Games/OpenRA && cd ~/Games/OpenRA<br>
+mkdir -p ~/Games/VNDS && cd ~/Games/VNDS<br>
 H="github.com"<br>
-VER=$(curl -s "https://api.${H}/repos/OpenRA/OpenRA/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')<br>
-wget "https://${H}/OpenRA/OpenRA/releases/download/${VER}/OpenRA-${VER}-linux-arm64.tar.xz"<br>
-tar -xvf OpenRA-${VER}-linux-arm64.tar.xz<br>
-rm -f OpenRA-${VER}-linux-arm64.tar.xz<br>
-<br><br>
+git clone --depth 1 "https://${H}/BASLQC/vnds-love.git" app
 
-cat << 'EOF' > ~/Desktop/OpenRA-RedAlert.desktop<br>
-[Desktop Entry]<br>
-Name=OpenRA: Red Alert<br>
-Comment=Command & Conquer: Red Alert (ARM64)<br>
-Exec=bash -c "xfconf-query -c xfwm4 -p /general/use_compositing -s false; cd $HOME/Games/OpenRA && ALSOFT_DRIVERS=alsa ./run-redalert.sh; xfconf-query -c xfwm4 -p /general/use_compositing -s true"<br>
-Icon=/home/radxa/Games/OpenRA/redalert.png<br>
-Terminal=false<br>
-Type=Application<br>
-EOF<br>
-chmod +x ~/Desktop/OpenRA-RedAlert.desktop
-  
 
 
   
