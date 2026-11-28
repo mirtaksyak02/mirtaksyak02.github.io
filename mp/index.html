@@ -8,19 +8,15 @@
     <script src="hls.min.v1.5.8.js"></script>
 </head>
 <body>
-rm -f ~/Desktop/LZDoom-BareMetal.desktop ~/.local/bin/lzdoom-bare.sh /tmp/run_lzdoom_kms.sh<br>
-sudo rm -f /etc/sudoers.d/radxa-gaming<br>
-<br><br>
-cat << 'EOF' > ~/Desktop/LZDoomWC.desktop<br>
-[Desktop Entry]<br>
-Name=LZDoom<br>
-Comment=Запуск LZDoom с автоотключением композитора<br>
-Exec=bash -c "xfconf-query -c xfwm4 -p /general/use_compositing -s false; /usr/local/bin/lzdoom; xfconf-query -c xfwm4 -p /general/use_compositing -s true"<br>
-Icon=applications-games<br>
-Terminal=false<br>
-Type=Application<br>
-EOF<br>
-chmod +x ~/Desktop/LZDoomWC.desktop
+mkdir -p ~/.local/share/icons<br>
+
+H="://githubusercontent.com"<br>
+# Официальная иконка LZDoom из репозитория drfrag666<br>
+wget -O ~/.local/share/icons/lzdoom.png "https://${H}/drfrag666/gzdoom/master/src/posix/zdoom.xpm" 2>/dev/null || wget -O ~/.local/share/icons/lzdoom.png "https://${H}/ZDoom/gzdoom/master/src/win32/icon1.ico"<br>
+<br>
+# Официальная оранжевая лямбда Half-Life из репозитория Xash3D FWGS<br>
+wget -O ~/.local/share/icons/halflife.png "https://${H}/FWGS/xash3d-fwgs/master/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
+
     
 
 
