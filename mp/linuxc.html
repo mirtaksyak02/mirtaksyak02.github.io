@@ -4,10 +4,10 @@
 
 1<br>
 
-mkdir -p ~/.freeciv/themes/gui-gtk-3.22/FreecivBlack<br>
-cp -r /usr/share/games/freeciv/themes/gui-gtk-3.22/Freeciv/* ~/.freeciv/themes/gui-gtk-3.22/FreecivBlack/<br>
-sed -i 's/color: *#ffffff/color: #000000/gi; s/color: *white/color: #000000/gi' ~/.freeciv/themes/gui-gtk-3.22/FreecivBlack/*.css
-
+rm -rf ~/.freeciv/themes<br>
+mkdir -p ~/.freeciv/themes/gtk3.22/FreecivBlack<br>
+cp -r /usr/share/freeciv/themes/gtk3.22/Freeciv/* ~/.freeciv/themes/gtk3.22/FreecivBlack/<br>
+printf '\n* {\n  color: #000000;\n}\n' >> ~/.freeciv/themes/gtk3.22/FreecivBlack/gtk-3.0/gtk.css
 
 
   
