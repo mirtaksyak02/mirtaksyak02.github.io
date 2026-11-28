@@ -4,21 +4,16 @@
 
 1<br>
 
-sudo rm -f /usr/local/bin/vnds<br>
-sudo apt purge -y love && sudo apt autoremove -y<br>
-<br><br>
 cat << 'EOF' > ~/Desktop/VNDS-Player.desktop<br>
 [Desktop Entry]<br>
 Name=VNDS Player<br>
 Comment=Запуск визуальных новелл формата VNDS<br>
-Exec=bash -c 'DIR=$(zenity --file-selection --directory --title="Выбери папку с новеллой VNDS" --filename="$HOME/Games/VNDS/novels/"); [ -n "$DIR" ] && SDL_AUDIODRIVER=alsa vndc "$DIR"'<br>
+Exec=bash -c 'DIR=$(zenity --file-selection --directory --title="Выбери папку с новеллой VNDS" --filename="$HOME/Games/VNDS/novels/"); [ -n "$DIR" ] && SDL_AUDIODRIVER=alsa vndc -d "$DIR" -x 1024 -y 768'<br>
 Icon=applications-games<br>
 Terminal=false<br>
 Type=Application<br>
 EOF<br>
-chmod +x ~/Desktop/VNDS-Player.desktop<br>
-rm -f ~/Desktop/VNDS-Love.desktop
-
+chmod +x ~/Desktop/VNDS-Player.desktop
 
 
 
