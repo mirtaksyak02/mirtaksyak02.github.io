@@ -4,10 +4,11 @@
 
 1<br>
 
-cd ~/Games/VNDS/app<br>
-sed -i 's/ SDL_RenderSetLogicalSize(this->renderer, this->LOG_width, this->LOG_height);//g' platform/src/ContextManager.cpp
-<br>make -j4<br>
-sudo make install
+cd ~/Games/VNDS/app
+<br>sed -i 's/SDL_RenderCopy(renderer, texture, &src, &dst);/SDL_RenderCopy(renderer, texture, NULL, \&dst);/' platform/src/ContextManager.cpp
+<br>make -j4
+<br>sudo make install
+
 
 
 
