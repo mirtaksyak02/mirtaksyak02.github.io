@@ -5,19 +5,7 @@
 1<br>
 
 cd ~/Games/VNDS/app
-<br>python3 -c '
-<br>import re
-<br>p = "platform/src/ContextManager.cpp"
-<br>s = open(p).read()
-<br>s = re.sub(
-<br>    r"(void\s+ContextManager::Blit\s*\([^)]+\)\s*\{\s*if\s*\(\s*accelerate\s*\)\s*\{)",
-<br>    r"\1\n        double rw = (double)WIN_width / (double)LOG_width;\n        double rh = (double)WIN_height / (double)LOG_height;\n        SDL_Rect mdst = *dst;\n        mdst.x = (int)(mdst.x * rw);\n        mdst.y = (int)(mdst.y * rh);\n        mdst.w = (int)(mdst.w * rw);\n        mdst.h = (int)(mdst.h * rh);\n        dst = &mdst;",
-<br>    s,
-<br>    count=1
-<br>)
-<br>open(p, "w").write(s)
-<br>'
-<br><br>git diff platform/src/ContextManager.cpp
+<br>sed -i 's/(double)LOG_width/256.0/; s/(double)LOG_height/192.0/' platform/src/ContextManager.cpp
 <br>make -j4
 <br>sudo make install
 
