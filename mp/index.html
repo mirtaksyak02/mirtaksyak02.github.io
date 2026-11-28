@@ -8,18 +8,41 @@
     <script src="hls.min.v1.5.8.js"></script>
 </head>
 <body>
-cat << 'EOF' > ~/Desktop/Half-Life.desktop<br>
+echo "radxa ALL=(ALL) NOPASSWD: /usr/bin/systemctl stop lightdm, /usr/bin/systemctl start lightdm" | sudo tee /etc/sudoers.d/radxa-gaming<br>
+sudo chmod 0440 /etc/sudoers.d/radxa-gaming<br><br>
+
+mkdir -p ~/.local/bin<br>
+cat << 'EOF' > ~/.local/bin/lzdoom-bare.sh<br>
+#!/bin/bash<br>
+<br><br>
+cat << 'INNER' > /tmp/run_lzdoom_kms.sh<br>
+#!/bin/bash<br>
+sleep 0.5<br>
+SDL_VIDEODRIVER=kmsdrm SDL_AUDIODRIVER=alsa lzdoom<br>
+sudo systemctl start lightdm<br>
+INNER<br>
+chmod +x /tmp/run_lzdoom_kms.sh<br>
+<br><br>
+setsid /tmp/run_lzdoom_kms.sh >/dev/null 2>&1 < /dev/null &<br>
+sudo systemctl stop lightdm<br>
+EOF<br>
+chmod +x ~/.local/bin/lzdoom-bare.sh<br>
+
+<br><br>
+cat << 'EOF' > ~/Desktop/LZDoom-BareMetal.desktop<br>
 [Desktop Entry]<br>
-Name=Half-Life<br>
-Comment=Half-Life 1 (Xash3D FWGS)<br>
-Exec=bash -c "cd $HOME/Games/HalfLife && ./xash3d -game valve -console"<br>
+Name=LZDoom (Без рабочего стола)<br>
+Comment=Прямой запуск через KMS/DRM без X11 и XFCE<br>
+Exec=/home/radxa/.local/bin/lzdoom-bare.sh<br>
 Icon=applications-games<br>
 Terminal=false<br>
 Type=Application<br>
 EOF<br>
-chmod +x ~/Desktop/Half-Life.desktop<br>
-    
+chmod +x ~/Desktop/LZDoom-BareMetal.desktop
 
+
+
+    
 
     
     
