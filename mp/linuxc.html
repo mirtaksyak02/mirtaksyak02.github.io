@@ -5,12 +5,17 @@
 1<br>
 
 cd ~/Games/VNDS/app<br>
-git checkout src/Loop.cpp<br>
+git checkout src/Loop.cpp platform/src/ContextManager.cpp<br>
+<br><br>
 sed -i 's/SDLK_ESCAPE, \&QuitKey/SDLK_F10, \&QuitKey/' src/Loop.cpp<br>
-sed -i '/void Setup()/i void KeyAdvance(bool down) { if (down) InputAdvance(0, 0, true, false, false); }\n' src/Loop.cpp<br>
-sed -i '/RegisterMouse(\&InputAdvance);/a \    GetData()->ctx->RegisterInput(SDLK_RETURN, \&KeyAdvance);\n    GetData()->ctx->RegisterInput(SDLK_SPACE, \&KeyAdvance);' src/Loop.cpp<br>
+sed -i '/void Setup()/i void KeyAdvance(bool down) { if (down) { InputAdvance(100, 100, true, true, false, false); InputAdvance(100, 100, false, true, false, false); } }\n' src/Loop.cpp<br>
+sed -i '/SDLK_LCTRL, \&NopKey);/a \    GetData()->ctx->RegisterInput(SDLK_RETURN, \&KeyAdvance);\n    GetData()->ctx->RegisterInput(SDLK_SPACE, \&KeyAdvance);' src/Loop.cpp<br>
+<br>
+sed -i '/SDL_PollEvent(&evt)/a \        if(evt.type == SDL_QUIT || (evt.type == SDL_WINDOWEVENT && evt.window.event == SDL_WINDOWEVENT_CLOSE)) exit(0);' platform/src/ContextManager.cpp<br>
+<br>
 make -j4<br>
-sudo make install
+sudo make install<br>
+
 
 
 
