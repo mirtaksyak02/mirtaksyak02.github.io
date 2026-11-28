@@ -4,9 +4,10 @@
 
 1<br>
 
-sudo mkdir -p /usr/share/freeciv/themes/gtk3.22/FreecivBlack/gtk-3.0<br>
-printf '* { color: #000000; }\n' | sudo tee /usr/share/freeciv/themes/gtk3.22/FreecivBlack/gtk-3.0/gtk.css
-  
+sudo rm -rf /usr/share/freeciv /usr/share/games/freeciv/themes/gtk3.22/FreecivBlack<br>
+sudo cp -r /usr/share/games/freeciv/themes/gtk3.22/Freeciv /usr/share/games/freeciv/themes/gtk3.22/FreecivBlack<br>
+printf '\n* { color: #000000; }\n' | sudo tee -a /usr/share/games/freeciv/themes/gtk3.22/FreecivBlack/gtk-3.0/gtk.css > /dev/null
+
 
 
   
