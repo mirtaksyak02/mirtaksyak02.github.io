@@ -4,12 +4,10 @@
 
 1<br>
 
-sudo apt install -y libsdl2-dev libsdl2-mixer-dev libsdl2-image-dev libsdl2-ttf-dev<br>
-rm -rf ~/Games/VNDS/app<br>
-H="github.com"<br>
-git clone --depth 1 "https://${H}/chaoskagami/vndc.git" ~/Games/VNDS/app<br>
-cd ~/Games/VNDS/app<br>
-make -j4
+cd ~/Games/VNDS/app
+sed -i 's|-o vnds \$(OBJECTS)|-o vnds \$(OBJECTS) \$(LIBS)|g; s|-o vndc \$(OBJECTS)|-o vndc \$(OBJECTS) \$(LIBS)|g' Makefile<br>
+make -j4<br>
+sudo make install
 
 
 
