@@ -4,9 +4,10 @@
 
 1<br>
 
-sudo tee /usr/local/bin/vnds > /dev/null << 'EOF'<br>
+MAIN_DIR=$(dirname "$(find "$HOME/Games/VNDS/app" -name "main.lua" | head -n 1)")<br>
+sudo tee /usr/local/bin/vnds > /dev/null << EOF<br>
 #!/bin/bash<br>
-SDL_AUDIODRIVER=alsa love "$HOME/Games/VNDS/app/src" "$@"<br>
+SDL_AUDIODRIVER=alsa love "$MAIN_DIR" "\$@"<br>
 EOF<br>
 sudo chmod +x /usr/local/bin/vnds
 
