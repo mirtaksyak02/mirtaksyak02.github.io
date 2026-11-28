@@ -4,9 +4,11 @@
 
 1<br>
 
-mkdir -p ~/Games/VNDS/novels && cd ~/Games/VNDS<br>
-H="github.com"<br>
-git clone --depth 1 "https://${H}/ajayyy/vnds-love.git" app
+sudo tee /usr/local/bin/vnds > /dev/null << 'EOF'<br>
+#!/bin/bash<br>
+SDL_AUDIODRIVER=alsa love "$HOME/Games/VNDS/app/src" "$@"<br>
+EOF<br>
+sudo chmod +x /usr/local/bin/vnds
 
 
 
