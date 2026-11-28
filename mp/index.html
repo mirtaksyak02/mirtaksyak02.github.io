@@ -8,14 +8,14 @@
     <script src="hls.min.v1.5.8.js"></script>
 </head>
 <body>
-mkdir -p ~/.local/share/icons<br>
-
-H="://githubusercontent.com"<br>
-# Официальная иконка LZDoom из репозитория drfrag666<br>
-wget -O ~/.local/share/icons/lzdoom.png "https://${H}/drfrag666/gzdoom/master/src/posix/zdoom.xpm" 2>/dev/null || wget -O ~/.local/share/icons/lzdoom.png "https://${H}/ZDoom/gzdoom/master/src/win32/icon1.ico"<br>
-<br>
-# Официальная оранжевая лямбда Half-Life из репозитория Xash3D FWGS<br>
-wget -O ~/.local/share/icons/halflife.png "https://${H}/FWGS/xash3d-fwgs/master/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
+mkdir -p ~/.local/bin<br>
+cat << 'EOF' > ~/.local/bin/lzdoom-fast.sh<br>
+#!/bin/bash<br>
+xfconf-query -c xfwm4 -p /general/use_compositing -s false<br>
+/usr/local/bin/lzdoom +vid_fps 1 "$@"<br>
+xfconf-query -c xfwm4 -p /general/use_compositing -s true<br>
+EOF<br>
+chmod +x ~/.local/bin/lzdoom-fast.sh
 
     
 
