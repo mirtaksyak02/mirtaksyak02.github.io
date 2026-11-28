@@ -6,24 +6,19 @@
 
 cd ~/Games/VNDS/app
 <br>python3 -c '
+<br>import re
 <br>p = "platform/src/ContextManager.cpp"
 <br>s = open(p).read()
-<br>s = s.replace("SDL_RenderCopy(renderer, texture, NULL, &dst);", "SDL_RenderCopy(renderer, texture, &src, &dst);")
-<br>old = "void ContextManager::Blit(void* inp, SDL_Rect* src, SDL_Rect* dst, SDL_Rect* glrect) {\n    if(accelerate) {"
-<br>new = """void ContextManager::Blit(void* inp, SDL_Rect* src, SDL_Rect* dst, SDL_Rect* glrect) {
-<br>    if(accelerate) {
-<br>        double rw = (double)WIN_width / (double)LOG_width;
-<br>        double rh = (double)WIN_height / (double)LOG_height;
-<br>        SDL_Rect mdst = *dst;
-<br>        mdst.x = (int)(mdst.x * rw);
-<br>        mdst.y = (int)(mdst.y * rh);
-<br>        mdst.w = (int)(mdst.w * rw);
-<br>        mdst.h = (int)(mdst.h * rh);
-<br>        dst = &mdst;"""
-<br>s = s.replace(old, new)
+<br>s = re.sub(
+<br>    r"(void\s+ContextManager::Blit\s*\([^)]+\)\s*\{\s*if\s*\(\s*accelerate\s*\)\s*\{)",
+<br>    r"\1\n        double rw = (double)WIN_width / (double)LOG_width;\n        double rh = (double)WIN_height / (double)LOG_height;\n        SDL_Rect mdst = *dst;\n        mdst.x = (int)(mdst.x * rw);\n        mdst.y = (int)(mdst.y * rh);\n        mdst.w = (int)(mdst.w * rw);\n        mdst.h = (int)(mdst.h * rh);\n        dst = &mdst;",
+<br>    s,
+<br>    count=1
+<br>)
 <br>open(p, "w").write(s)
 <br>'
-<br><br>make -j4
+<br><br>git diff platform/src/ContextManager.cpp
+<br>make -j4
 <br>sudo make install
 
 
