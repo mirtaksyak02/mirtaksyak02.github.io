@@ -4,25 +4,26 @@
 
 1<br>
 
-sed -i 's|^Exec=.*|Exec=env LANG=ru_RU.UTF-8 LANGUAGE=ru SDL_AUDIODRIVER=alsa freeciv-gtk3.22|' ~/Desktop/org.freeciv.gtk322.desktop<br>
-chmod +x ~/Desktop/org.freeciv.gtk322.desktop
+mkdir -p ~/.freeciv/themes/gui-gtk-3.22/FreecivBlack<br>
+cp -r /usr/share/games/freeciv/themes/gui-gtk-3.22/Freeciv/* ~/.freeciv/themes/gui-gtk-3.22/FreecivBlack/<br>
+sed -i 's/color: *#ffffff/color: #000000/gi; s/color: *white/color: #000000/gi' ~/.freeciv/themes/gui-gtk-3.22/FreecivBlack/*.css
+
+
+
   
 
 
+
+
+
+
+
+
+
+
+
+
   
-
-
-
-
-
-
-
-
-
-
-
-
-  1
 
   
 </body>
