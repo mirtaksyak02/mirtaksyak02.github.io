@@ -5,8 +5,25 @@
 1<br>
 
 cd ~/Games/VNDS/app
-<br>sed -i 's/SDL_RenderCopy(renderer, texture, &src, &dst);/SDL_RenderCopy(renderer, texture, NULL, \&dst);/' platform/src/ContextManager.cpp
-<br>make -j4
+<br>python3 -c '
+<br>p = "platform/src/ContextManager.cpp"
+<br>s = open(p).read()
+<br>s = s.replace("SDL_RenderCopy(renderer, texture, NULL, &dst);", "SDL_RenderCopy(renderer, texture, &src, &dst);")
+<br>old = "void ContextManager::Blit(void* inp, SDL_Rect* src, SDL_Rect* dst, SDL_Rect* glrect) {\n    if(accelerate) {"
+<br>new = """void ContextManager::Blit(void* inp, SDL_Rect* src, SDL_Rect* dst, SDL_Rect* glrect) {
+<br>    if(accelerate) {
+<br>        double rw = (double)WIN_width / (double)LOG_width;
+<br>        double rh = (double)WIN_height / (double)LOG_height;
+<br>        SDL_Rect mdst = *dst;
+<br>        mdst.x = (int)(mdst.x * rw);
+<br>        mdst.y = (int)(mdst.y * rh);
+<br>        mdst.w = (int)(mdst.w * rw);
+<br>        mdst.h = (int)(mdst.h * rh);
+<br>        dst = &mdst;"""
+<br>s = s.replace(old, new)
+<br>open(p, "w").write(s)
+<br>'
+<br><br>make -j4
 <br>sudo make install
 
 
