@@ -4,16 +4,13 @@
 
 1<br>
 
-cat << 'EOF' > ~/Desktop/VNDS-Player.desktop<br>
-[Desktop Entry]<br>
-Name=VNDS Player<br>
-Comment=Запуск визуальных новелл формата VNDS<br>
-Exec=bash -c 'DIR=$(zenity --file-selection --directory --title="Выбери папку с новеллой VNDS" --filename="$HOME/Games/VNDS/novels/"); [ -n "$DIR" ] && SDL_AUDIODRIVER=alsa vndc -d "$DIR" -x 1024 -y 768'<br>
-Icon=applications-games<br>
-Terminal=false<br>
-Type=Application<br>
-EOF<br>
-chmod +x ~/Desktop/VNDS-Player.desktop
+cd ~/Games/VNDS/app<br>
+git checkout src/Loop.cpp<br>
+sed -i 's/SDLK_ESCAPE, \&QuitKey/SDLK_F10, \&QuitKey/' src/Loop.cpp<br>
+sed -i '/void Setup()/i void KeyAdvance(bool down) { if (down) InputAdvance(0, 0, true, false, false); }\n' src/Loop.cpp<br>
+sed -i '/RegisterMouse(\&InputAdvance);/a \    GetData()->ctx->RegisterInput(SDLK_RETURN, \&KeyAdvance);\n    GetData()->ctx->RegisterInput(SDLK_SPACE, \&KeyAdvance);' src/Loop.cpp<br>
+make -j4<br>
+sudo make install
 
 
 
