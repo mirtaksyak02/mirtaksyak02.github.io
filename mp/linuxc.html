@@ -4,9 +4,9 @@
 
 1<br>
 
-rm -rf ~/.freeciv/themes<br>
-mkdir -p ~/.freeciv/themes/gtk3.22/FreecivBlack/gtk-3.0<br>
-printf '* {\n  color: #000000;\n}\n' > ~/.freeciv/themes/gtk3.22/FreecivBlack/gtk-3.0/gtk.css
+sudo mkdir -p /usr/share/freeciv/themes/gtk3.22/FreecivBlack/gtk-3.0<br>
+printf '* { color: #000000; }\n' | sudo tee /usr/share/freeciv/themes/gtk3.22/FreecivBlack/gtk-3.0/gtk.css
+  
 
 
   
