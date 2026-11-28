@@ -5,10 +5,32 @@
 1<br>
 
 cd ~/Games/VNDS/app
-<br>sed -i 's/(double)LOG_width/256.0/; s/(double)LOG_height/192.0/' platform/src/ContextManager.cpp
-<br>make -j4
+<br>git checkout platform/src/ContextManager.cpp
+<br>python3 -c '
+<br>p = "platform/src/ContextManager.cpp"
+<br>s = open(p).read()
+<br>s = s.replace("bool ContextManager::Input() {", "extern void QuitKey(bool down);\nbool ContextManager::Input() {")
+<br>target = "for(int i = 0; i < this->inputmode && SDL_PollEvent(&evt); i++) {"
+<br>hook = target + "\n        if (evt.type == SDL_QUIT || (evt.type == SDL_WINDOWEVENT && evt.window.event == SDL_WINDOWEVENT_CLOSE)) { QuitKey(true); exit(0); }"
+<br>s = s.replace(target, hook)
+<br>open(p, "w").write(s)
+<br>'
+<br><br>
+<br>python3 -c '
+<br>import re
+<br>p = "platform/src/ContextManager.cpp"
+<br>s = open(p).read()
+<br>s = re.sub(
+<br>    r"(void\s+ContextManager::Blit\s*\([^)]+\)\s*\{\s*if\s*\(\s*accelerate\s*\)\s*\{)",
+<br>    r"\1\n        double rw = (double)WIN_width / 256.0;\n        double rh = (double)WIN_height / 192.0;\n        SDL_Rect mdst = *dst;\n        mdst.x = (int)(mdst.x * rw);\n        mdst.y = (int)(mdst.y * rh);\n        mdst.w = (int)(mdst.w * rw);\n        mdst.h = (int)(mdst.h * rh);\n        dst = &mdst;",
+<br>    s,
+<br>    count=1
+<br>)
+<br>open(p, "w").write(s)
+<br>'
+<br><br>make -j4
 <br>sudo make install
-
+  
 
 
 
