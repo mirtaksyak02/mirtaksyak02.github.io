@@ -5,21 +5,10 @@
 1<br>
 
 cd ~/Games/VNDS/app<br>
-git checkout platform/src/ContextManager.cpp<br>
-<br>
-python3 -c '<br>
-p = "platform/src/ContextManager.cpp"<br>
-s = open(p).read()<br>
-s = s.replace("this->logicalRender = true;", "this->logicalRender = true; SDL_RenderSetLogicalSize(this->renderer, this->LOG_width, this->LOG_height);")<br>
-s = s.replace("bool ContextManager::Input() {", "extern void QuitKey(bool down);\nbool ContextManager::Input() {")<br>
-target = "for(int i = 0; i < this->inputmode && SDL_PollEvent(&evt); i++) {"<br>
-hook = target + "\n        if (evt.type == SDL_QUIT || (evt.type == SDL_WINDOWEVENT && evt.window.event == SDL_WINDOWEVENT_CLOSE)) { QuitKey(true); exit(0); }"<br>
-s = s.replace(target, hook)<br>
-open(p, "w").write(s)<br>
-'<br>
-<br>
-make -j4<br>
+sed -i 's/ SDL_RenderSetLogicalSize(this->renderer, this->LOG_width, this->LOG_height);//g' platform/src/ContextManager.cpp
+<br>make -j4<br>
 sudo make install
+
 
 
 
