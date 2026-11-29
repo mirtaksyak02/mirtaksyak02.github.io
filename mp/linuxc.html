@@ -4,8 +4,7 @@
 
 1<br>
 
-sudo sed -i 's|/api/generate|/api/chat|g; s|"prompt": prompt, "images": \[b64\]|"messages": [{"role": "user", "content": prompt, "images": [b64]}]|g; s|data.get("response")|data.get("message", {}).get("content")|g' /usr/local/bin/ai-look && ai-look ~/Games/VNDS/app/check.png
-<br>
+Прочитай AGENTS.md. Исправь координаты спрайтов (убери двойное масштабирование в src/op_setimg.cpp и platform/src/ContextManager.cpp) и межстрочные отступы текста (platform/src/TextManager.cpp) для 1024x768. Пересобери через make, удали save.scr, сними НОВЫЙ check.png, проверь через ai-look и запиши отчёт в AI_WORKLOG.md.<br>
 
 
 <br>
