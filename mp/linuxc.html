@@ -4,24 +4,8 @@
 
 1<br>
 
-sudo python3 -c '
-<br>lines = [
-<br>    "#!/usr/bin/env python3",
-<br>    "import sys, base64, json, subprocess, urllib.request",
-<br>    "sys.argv.pop(0)",
-<br>    "img_path = sys.argv.pop(0)",
-<br>    "prompt = sys.argv.pop(0) if sys.argv else \"Describe this screenshot in English.\"",
-<br>    "subprocess.run([\"convert\", img_path, \"-resize\", \"512x384\", \"/tmp/small_check.jpg\"], check=True)",
-<br>    "with open(\"/tmp/small_check.jpg\", \"rb\") as f:",
-<br>    "    b64 = base64.b64encode(f.read()).decode(\"utf-8\")",
-<br>    "payload = json.dumps({\"model\": \"qwen2.5vl:7b\", \"prompt\": prompt, \"images\": [b64], \"stream\": False, \"options\": {\"num_ctx\": 2048, \"temperature\": 0.1}}).encode(\"utf-8\")",
-<br>    "req = urllib.request.Request(\"http://192.168.1\" + \".144:11434/api/generate\", data=payload, headers={\"Content-Type\": \"application/json\"})",
-<br>    "with urllib.request.urlopen(req, timeout=120) as resp:",
-<br>    "    print(json.loads(resp.read().decode(\"utf-8\")).get(\"response\", \"No response\"))"
-<br>]
-<br>open("/usr/local/bin/ai-look", "w").write("\n".join(lines) + "\n")
-<br>'
-<br>sudo chmod +x /usr/local/bin/ai-look
+sudo sed -i 's/"num_ctx": 2048, "temperature": 0.1/"temperature": 0.1/g; s/"stream": False/"stream": False, "think": False/g' /usr/local/bin/ai-look
+ai-look ~/Games/VNDS/app/check.png
 <br>
 
 
