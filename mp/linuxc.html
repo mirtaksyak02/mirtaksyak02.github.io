@@ -4,10 +4,21 @@
 
 1<br>
 
-sudo apt install -y xdotool
-<br>sed -i 's/scrot -u/xdotool search --name "VNDS" windowactivate --sync \&\& sleep 0.5 \&\& scrot -u -o/' ~/Games/VNDS/app/AGENTS.md
+cat << 'EOF' > ~/Games/VNDS/app/AGENTS.md
+<br># Правила работы автономного ИИ-агента
+<br>1. **Сборка и установка:**
+<br>   - Исходники проекта находятся в `/home/radxa/Games/VNDS/app`.
+<br>   - После правок кода выполняй: `cd /home/radxa/Games/VNDS/app && make -j4 && sudo make install`
+<br>2. **Запуск игры и снятие скриншота (одной командой без ошибок синтаксиса):**
+<br>   - Выполни строго эту команду целиком (после `&` НЕ ставь `&&`!):
+<br>     `cd /home/radxa/Games/VNDS/novels/Tsukihime && DISPLAY=:0 /home/radxa/Games/VNDS/app/vndc -r sdlhw -x 1024 -y 768 & PID=$!; sleep 2; DISPLAY=:0 xdotool search --name "VNDS" windowactivate --sync; sleep 0.5; DISPLAY=:0 scrot -u -o /home/radxa/Games/VNDS/app/check.png; kill $PID`
+<br>3. **Визуальная проверка и логирование:**
+<br>   - Проверь скриншот через `bash`: `ai-look /home/radxa/Games/VNDS/app/check.png "Опиши подробно интерфейс игры: не обрезан ли текст, по центру ли фон и спрайты?"`
+<br>   - Запиши отчёт о внесённых правках и результатах проверки в `/home/radxa/Games/VNDS/app/AI_WORKLOG.md`.
+<br>EOF
 <br><br>
-<br>Скриншоты check.png и check_000.png сняли не окно игры, а терминал. Перечитай обновлённый AGENTS.md и сними скриншот именно окна VNDS.
+Прочитай исправленный AGENTS.md и выполни команду снятия и проверки скриншота из пункта 2 и 3.
+  
   
 <br><br><br>cd ~/Games/VNDS/app
 <br>opencode
