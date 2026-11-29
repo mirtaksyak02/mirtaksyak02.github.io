@@ -4,20 +4,29 @@
 
 1<br>
 
-<br>cat << 'EOF' > ~/Games/VNDS/app/AGENTS.md
-<br># Правила работы автономного ИИ-агента
-<br>1. После любых правок в исходном коде самостоятельно компилируй проект (`make -j4`) и исправляй ошибки до успешной сборки.
-<br>2. Если задача связана с графическим интерфейсом или отрисовкой:
-<br>   - Запусти программу в фоне с нужными флагами (например, из папки `~/Games/VNDS/novels/Tsukihime` команду `./vndc -r sdlhw -x 1024 -y 768 &`).
-<br>   - Подожди 2 секунды (`sleep 2`), сделай скриншот активного окна командой `scrot -u check.png` и закрой окно (`pkill vndc`).
-<br>   - Обязательно проанализируй скриншот `check.png` (через vision-модель или проверку размеров/отступов) и убедись, что фон, спрайты и текст не выходят за края экрана.
-<br>3. После каждого выполненного шага записывай отчёт в файл `AI_WORKLOG.md` (время, изменённые файлы, суть правки и результат проверки) и делай `git commit`.
+<br>sudo tee /usr/local/bin/ai-look > /dev/null << 'EOF'
+<br>#!/bin/bash
+<br>IMG="$1"
+<br>PROMPT="${2:-Опиши подробно интерфейс на скриншоте: не обрезан ли текст, по центру ли картинка, нет ли артефактов?}"
+<br>B64=$(base64 -w 0 "$IMG")
+<br>curl -s http://192.168.1 -d "{
+<br>  \"model\": \"qwen2.5vl:7b\",
+<br>  \"prompt\": \"$PROMPT\",
+<br>  \"images\": [\"$B64\"],
+<br>  \"stream\": false
+<br>}" | python3 -c "import sys, json; print(json.load(sys.stdin).get('response', 'Ошибка ответа'))"
 <br>EOF
+<br>sudo chmod +x /usr/local/bin/ai-look
 <br><br>
-<br>echo 'export PATH="$HOME/.opencode/bin:$PATH"' >> ~/.bashrc
-<br>source ~/.bashrc
-  
+<br>echo '- Для визуальной проверки скриншота вызови команду `ai-look check.png "Твой вопрос про картинку"`.' >> ~/Games/VNDS/app/AGENTS.md
 
+
+<br><br><br>cd ~/Games/VNDS/app
+<br>opencode
+
+
+Проверь в platform/src/ContextManager.cpp, чтобы при запуске ./vndc -r sdlhw -x 1024 -y 768 фон и спрайты растягивались на весь экран без обрезки текста. Собери проект, сделай скриншот окна игры, проверь его через ai-look check.png и запиши результат в AI_WORKLOG.md
+  
   
 <br>cd ~/Games/VNDS/app
 <br>git checkout platform/src/ContextManager.cpp
