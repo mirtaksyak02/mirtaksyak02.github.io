@@ -4,32 +4,22 @@
 
 1<br>
 
-IP="192.168.1.144"
-<br>cat << EOF > ~/.config/opencode/opencode.json
-<br>{
-<br>  "\$schema": "https://opencode.ai",
-<br>  "provider": {
-<br>    "ollama": {
-<br>      "npm": "@ai-sdk/openai-compatible",
-<br>      "name": "Firebat A8 Local AI",
-<br>      "options": {
-<br>        "baseURL": "http://${IP}:11434/v1"
-<br>      },
-<br>      "models": {
-<br>        "qwen3-coder:30b": {
-<br>          "name": "Qwen3 Coder 30B (Firebat)"
-<br>        },
-<br>        "qwen2.5vl:7b": {
-<br>          "name": "Qwen2.5-VL 7B Vision (Firebat)"
-<br>        }
-<br>      }
-<br>    }
-<br>  }
-<br>}
+<br>cat << 'EOF' > ~/Games/VNDS/app/AGENTS.md
+<br># Правила работы автономного ИИ-агента
+<br>1. После любых правок в исходном коде самостоятельно компилируй проект (`make -j4`) и исправляй ошибки до успешной сборки.
+<br>2. Если задача связана с графическим интерфейсом или отрисовкой:
+<br>   - Запусти программу в фоне с нужными флагами (например, из папки `~/Games/VNDS/novels/Tsukihime` команду `./vndc -r sdlhw -x 1024 -y 768 &`).
+<br>   - Подожди 2 секунды (`sleep 2`), сделай скриншот активного окна командой `scrot -u check.png` и закрой окно (`pkill vndc`).
+<br>   - Обязательно проанализируй скриншот `check.png` (через vision-модель или проверку размеров/отступов) и убедись, что фон, спрайты и текст не выходят за края экрана.
+<br>3. После каждого выполненного шага записывай отчёт в файл `AI_WORKLOG.md` (время, изменённые файлы, суть правки и результат проверки) и делай `git commit`.
 <br>EOF
+<br><br>
+<br>echo 'export PATH="$HOME/.opencode/bin:$PATH"' >> ~/.bashrc
+<br>source ~/.bashrc
   
+
   
-cd ~/Games/VNDS/app
+<br>cd ~/Games/VNDS/app
 <br>git checkout platform/src/ContextManager.cpp
 <br>python3 -c '
 <br>p = "platform/src/ContextManager.cpp"
