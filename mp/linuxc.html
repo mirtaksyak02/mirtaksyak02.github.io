@@ -4,27 +4,11 @@
 
 1<br>
 
-sudo python3 -c '
-<br>lines = [
-<br>    "#!/usr/bin/env python3",
-<br>    "import sys, base64, json, urllib.request",
-<br>    "sys.argv.pop(0)",
-<br>    "img_path = sys.argv.pop(0)",
-<br>    "prompt = sys.argv.pop(0) if sys.argv else \"Опиши скриншот\"",
-<br>    "with open(img_path, \"rb\") as f:",
-<br>    "    b64 = base64.b64encode(f.read()).decode(\"utf-8\")",
-<br>    "payload = json.dumps({\"model\": \"qwen2.5vl:7b\", \"prompt\": prompt, \"images\": [b64], \"stream\": False}).encode(\"utf-8\")",
-<br>    "req = urllib.request.Request(\"http://192.168.1\", data=payload, headers={\"Content-Type\": \"application/json\"})",
-<br>    "with urllib.request.urlopen(req) as resp:",
-<br>    "    print(json.loads(resp.read().decode(\"utf-8\")).get(\"response\", \"Нет ответа\"))"
-<br>]
-<br>open("/usr/local/bin/ai-look", "w").write("\n".join(lines) + "\n")
-<br>'
-<br>sudo chmod +x /usr/local/bin/ai-look
-
+sudo sed -i 's|"http://192.168.1"|"http://192.168.1" + ".144:11434/api/generate"|g' /usr/local/bin/ai-look
+<br>ai-look ~/Games/VNDS/app/check.png
+  
 <br>
-ai-look починен, запусти проверку check.png ещё раз.
-
+Я исправил полный IP и порт 11434 в /usr/local/bin/ai-look. Продолжай проверку check.png и доделывай задачу.
 
   
   
