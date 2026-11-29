@@ -4,21 +4,8 @@
 
 1<br>
 
-<br>sudo tee /usr/local/bin/ai-look > /dev/null << 'EOF'
-<br>#!/bin/bash
-<br>IMG="$1"
-<br>PROMPT="${2:-Опиши подробно интерфейс на скриншоте: не обрезан ли текст, по центру ли картинка, нет ли артефактов?}"
-<br>B64=$(base64 -w 0 "$IMG")
-<br>curl -s http://192.168.1 -d "{
-<br>  \"model\": \"qwen2.5vl:7b\",
-<br>  \"prompt\": \"$PROMPT\",
-<br>  \"images\": [\"$B64\"],
-<br>  \"stream\": false
-<br>}" | python3 -c "import sys, json; print(json.load(sys.stdin).get('response', 'Ошибка ответа'))"
-<br>EOF
-<br>sudo chmod +x /usr/local/bin/ai-look
-<br><br>
-<br>echo '- Для визуальной проверки скриншота вызови команду `ai-look check.png "Твой вопрос про картинку"`.' >> ~/Games/VNDS/app/AGENTS.md
+sed -i 's/"qwen3-coder:30b": {/"qwen2.5-coder:14b": { "name": "Qwen2.5 Coder 14B (100% GPU)" },\n        "qwen3-coder:30b": {/' ~/.config/opencode/opencode.json
+
 
 
 <br><br><br>cd ~/Games/VNDS/app
