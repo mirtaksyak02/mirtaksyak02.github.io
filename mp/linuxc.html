@@ -4,18 +4,16 @@
 
 1<br>
 
-sudo apt update && sudo apt install -y scrot imagemagick
-<br>mkdir -p ~/.config/opencode
-<br><br>
-cat << 'EOF' > ~/.config/opencode/opencode.json
+IP="192.168.1.144"
+<br>cat << EOF > ~/.config/opencode/opencode.json
 <br>{
-<br>  "$schema": "https://opencode.ai",
+<br>  "\$schema": "https://opencode.ai",
 <br>  "provider": {
 <br>    "ollama": {
 <br>      "npm": "@ai-sdk/openai-compatible",
 <br>      "name": "Firebat A8 Local AI",
 <br>      "options": {
-<br>        "baseURL": "http://192.168.1"
+<br>        "baseURL": "http://${IP}:11434/v1"
 <br>      },
 <br>      "models": {
 <br>        "qwen3-coder:30b": {
@@ -29,7 +27,7 @@ cat << 'EOF' > ~/.config/opencode/opencode.json
 <br>  }
 <br>}
 <br>EOF
-<br><br>
+  
   
 cd ~/Games/VNDS/app
 <br>git checkout platform/src/ContextManager.cpp
