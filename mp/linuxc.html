@@ -8,8 +8,9 @@ sudo python3 -c '
 <br>lines = [
 <br>    "#!/usr/bin/env python3",
 <br>    "import sys, base64, json, urllib.request",
-<br>    "img_path = sys.argv",
-<br>    "prompt = sys.argv if len(sys.argv) > 2 else \"Опиши скриншот\"",
+<br>    "sys.argv.pop(0)",
+<br>    "img_path = sys.argv.pop(0)",
+<br>    "prompt = sys.argv.pop(0) if sys.argv else \"Опиши скриншот\"",
 <br>    "with open(img_path, \"rb\") as f:",
 <br>    "    b64 = base64.b64encode(f.read()).decode(\"utf-8\")",
 <br>    "payload = json.dumps({\"model\": \"qwen2.5vl:7b\", \"prompt\": prompt, \"images\": [b64], \"stream\": False}).encode(\"utf-8\")",
@@ -22,8 +23,7 @@ sudo python3 -c '
 <br>sudo chmod +x /usr/local/bin/ai-look
 
 <br>
-Я поправил отступ в /usr/local/bin/ai-look, теперь он работает без ошибок. Продолжай проверку скриншота через ai-look.
-
+ai-look починен, запусти проверку check.png ещё раз.
 
 
   
