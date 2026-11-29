@@ -5,6 +5,7 @@
 1<br>
 
 sudo python3 -c '
+<br>import pathlib
 <br>lines = [
 <br>    "#!/usr/bin/env python3",
 <br>    "import sys, base64, json, pathlib, subprocess, urllib.request",
@@ -20,9 +21,7 @@ sudo python3 -c '
 <br>    "print(data.get(\"response\") or data)"
 <br>]
 <br>pathlib.Path("/usr/local/bin/ai-look").write_text("\n".join(lines) + "\n")
-<br>'
-<br>sudo chmod +x /usr/local/bin/ai-look
-<br>ai-look ~/Games/VNDS/app/check.png
+<br>' && sudo chmod +x /usr/local/bin/ai-look && ai-look ~/Games/VNDS/app/check.png
 <br>
 
 
