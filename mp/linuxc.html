@@ -4,28 +4,25 @@
 
 1<br>
 
-cat << 'EOF' > ~/Games/VNDS/app/AGENTS.md
-<br># Правила работы автономного ИИ-агента
-<br>1. **Суть бага в `vndc` (разрешение `1024x768`, рендер `-r sdlhw`):**
-<br>   - В начале `script/main.scr` сейчас прописан тестовый спрайт `setimg STK_T01.png 50 0` и 3 строки текста.
-<br>   - Сейчас на экране видны два бага:
-<br>     1) Спрайт `STK_T01.png` (с координатой `x=50, y=0` в системе координат DS `256x192`) улетает далеко вправо за пределы экрана (видно только самый левый край спрайта).
-<br>     2) У текста слишком большие отступы (interline / margin) и он растягивается/смещается некорректно при разрешении `1024x768`.
-<br>2. **Сборка и установка:**
-<br>   - Исходники находятся в `/home/radxa/Games/VNDS/app` (проверь `platform/src/ContextManager.cpp`, `platform/src/TextManager.cpp` и `src/`).
-<br>   - После правки кода выполняй: `cd /home/radxa/Games/VNDS/app && make -j4 && sudo make install`
-<br>3. **Запуск игры и снятие скриншота (БЕЗ кликов и нажатий клавиш!):**
-<br>   - Перед запуском обязательно удаляй сохранение (`rm -f /home/radxa/Games/VNDS/novels/Tsukihime/save.scr`), иначе игра пропустит первые строки скрипта со спрайтом и текстом!
-<br>   - Выполни строго эту команду целиком (без кликов):
-<br>     `rm -f /home/radxa/Games/VNDS/novels/Tsukihime/save.scr && cd /home/radxa/Games/VNDS/novels/Tsukihime && DISPLAY=:0 /home/radxa/Games/VNDS/app/vndc -r sdlhw -x 1024 -y 768 & PID=$!; sleep 2; DISPLAY=:0 xdotool search --name "VNDS" windowactivate --sync; sleep 0.5; DISPLAY=:0 scrot -u -o /home/radxa/Games/VNDS/app/check.png; kill $PID`
-<br>4. **Визуальная проверка и логирование:**
-<br>   - Вызови: `ai-look /home/radxa/Games/VNDS/app/check.png "Проверь: 1) стоит ли спрайт персонажа с логотипом по центру экрана (с небольшим отступом слева ~50px в масштабе 256x192), а не уехал ли вправо за край? 2) компактные ли отступы у трёх строк текста?"`
-<br>   - Повторяй правки кода и проверку скриншота, пока `ai-look` не подтвердит, что и спрайт, и текст стоят ровно.
-<br>   - Запиши отчёт о всех итерациях в `/home/radxa/Games/VNDS/app/AI_WORKLOG.md`.
-<br>EOF
-<br><br>
+sudo python3 -c '
+<br>lines = [
+<br>    "#!/usr/bin/env python3",
+<br>    "import sys, base64, json, urllib.request",
+<br>    "img_path = sys.argv",
+<br>    "prompt = sys.argv if len(sys.argv) > 2 else \"Опиши скриншот\"",
+<br>    "with open(img_path, \"rb\") as f:",
+<br>    "    b64 = base64.b64encode(f.read()).decode(\"utf-8\")",
+<br>    "payload = json.dumps({\"model\": \"qwen2.5vl:7b\", \"prompt\": prompt, \"images\": [b64], \"stream\": False}).encode(\"utf-8\")",
+<br>    "req = urllib.request.Request(\"http://192.168.1\", data=payload, headers={\"Content-Type\": \"application/json\"})",
+<br>    "with urllib.request.urlopen(req) as resp:",
+<br>    "    print(json.loads(resp.read().decode(\"utf-8\")).get(\"response\", \"Нет ответа\"))"
+<br>]
+<br>open("/usr/local/bin/ai-look", "w").write("\n".join(lines) + "\n")
+<br>'
+<br>sudo chmod +x /usr/local/bin/ai-look
 
-Я добавил в main.scr тестовый спрайт STK_T01.png (50, 0) и текст, а в AGENTS.md убрал лишние клики и добавил удаление save.scr перед запуском. Перечитай AGENTS.md, почини позиционирование спрайтов и отступы текста в исходниках, проверь через скриншот + ai-look и запиши отчёт в AI_WORKLOG.md.
+<br>
+Я поправил отступ в /usr/local/bin/ai-look, теперь он работает без ошибок. Продолжай проверку скриншота через ai-look.
 
 
 
