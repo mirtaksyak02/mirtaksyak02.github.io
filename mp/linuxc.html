@@ -4,6 +4,33 @@
 
 1<br>
 
+sudo apt update && sudo apt install -y scrot imagemagick
+<br>mkdir -p ~/.config/opencode
+<br><br>
+cat << 'EOF' > ~/.config/opencode/opencode.json
+<br>{
+<br>  "$schema": "https://opencode.ai",
+<br>  "provider": {
+<br>    "ollama": {
+<br>      "npm": "@ai-sdk/openai-compatible",
+<br>      "name": "Firebat A8 Local AI",
+<br>      "options": {
+<br>        "baseURL": "http://192.168.1"
+<br>      },
+<br>      "models": {
+<br>        "qwen3-coder:30b": {
+<br>          "name": "Qwen3 Coder 30B (Firebat)"
+<br>        },
+<br>        "qwen2.5vl:7b": {
+<br>          "name": "Qwen2.5-VL 7B Vision (Firebat)"
+<br>        }
+<br>      }
+<br>    }
+<br>  }
+<br>}
+<br>EOF
+<br><br>
+  
 cd ~/Games/VNDS/app
 <br>git checkout platform/src/ContextManager.cpp
 <br>python3 -c '
