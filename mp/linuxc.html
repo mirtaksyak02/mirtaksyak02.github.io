@@ -4,50 +4,29 @@
 
 1<br>
 
-sudo tee /usr/local/bin/ai-look > /dev/null << 'EOF'
-<br>#!/usr/bin/env python3
-<br>import sys, base64, json, urllib.request
-<br><br>
-<br>img_path = sys.argv[1]
-<br>prompt = sys.argv[2] if len(sys.argv) > 2 else "Опиши подробно интерфейс игры: не обрезан ли текст, нет ли огромных отступов, видны ли спрайты персонажей полностью?"
-
-<br><br>with open(img_path, "rb") as f:
-<br>    b64 = base64.b64encode(f.read()).decode("utf-8")
-<br><br>
-<br>payload = json.dumps({
-<br>    "model": "qwen2.5vl:7b",
-<br>    "prompt": prompt,
-<br>    "images": [b64],
-<br>    "stream": False
-<br>}).encode("utf-8")
-<br>
-<br>req = urllib.request.Request("http://192.168.1", data=payload, headers={"Content-Type": "application/json"})
-<br>with urllib.request.urlopen(req) as resp:
-<br>    print(json.loads(resp.read().decode("utf-8")).get("response", "Нет ответа"))
-<br>EOF
-<br>sudo chmod +x /usr/local/bin/ai-look
-
-<br>
-<br><br>cat << 'EOF' > ~/Games/VNDS/app/AGENTS.md
+cat << 'EOF' > ~/Games/VNDS/app/AGENTS.md
 <br># Правила работы автономного ИИ-агента
-<br>1. **Суть текущего бага в `vndc`:**
-<br>   - При запуске `./vndc -r sdlhw -x 1024 -y 768` фон растягивается, НО при пролистывании диалога:
-<br>     1) У текста появляются слишком большие отступы (interline/margin), и строки уходят за пределы экрана;
-<br>     2) Спрайты персонажей (`setimg`) смещены вправо и видны только краешком у правого края экрана!
+<br>1. **Суть бага в `vndc` (разрешение `1024x768`, рендер `-r sdlhw`):**
+<br>   - В начале `script/main.scr` сейчас прописан тестовый спрайт `setimg STK_T01.png 50 0` и 3 строки текста.
+<br>   - Сейчас на экране видны два бага:
+<br>     1) Спрайт `STK_T01.png` (с координатой `x=50, y=0` в системе координат DS `256x192`) улетает далеко вправо за пределы экрана (видно только самый левый край спрайта).
+<br>     2) У текста слишком большие отступы (interline / margin) и он растягивается/смещается некорректно при разрешении `1024x768`.
 <br>2. **Сборка и установка:**
-<br>   - Исходники находятся в `/home/radxa/Games/VNDS/app`.
+<br>   - Исходники находятся в `/home/radxa/Games/VNDS/app` (проверь `platform/src/ContextManager.cpp`, `platform/src/TextManager.cpp` и `src/`).
 <br>   - После правки кода выполняй: `cd /home/radxa/Games/VNDS/app && make -j4 && sudo make install`
-<br>3. **Запуск игры, пролистывание до спрайтов и снятие скриншота:**
-<br>   - Выполни строго эту команду целиком (она запускает игру, делает 6 кликов/нажатий Return чтобы появились спрайты и несколько строк текста, снимает скриншот и закрывает игру):
-<br>     `cd /home/radxa/Games/VNDS/novels/Tsukihime && DISPLAY=:0 /home/radxa/Games/VNDS/app/vndc -r sdlhw -x 1024 -y 768 & PID=$!; sleep 2; DISPLAY=:0 xdotool search --name "VNDS" windowactivate --sync; for i in 1 2 3 4 5 6; do DISPLAY=:0 xdotool key Return; sleep 0.4; done; DISPLAY=:0 scrot -u -o /home/radxa/Games/VNDS/app/check.png; kill $PID`
+<br>3. **Запуск игры и снятие скриншота (БЕЗ кликов и нажатий клавиш!):**
+<br>   - Перед запуском обязательно удаляй сохранение (`rm -f /home/radxa/Games/VNDS/novels/Tsukihime/save.scr`), иначе игра пропустит первые строки скрипта со спрайтом и текстом!
+<br>   - Выполни строго эту команду целиком (без кликов):
+<br>     `rm -f /home/radxa/Games/VNDS/novels/Tsukihime/save.scr && cd /home/radxa/Games/VNDS/novels/Tsukihime && DISPLAY=:0 /home/radxa/Games/VNDS/app/vndc -r sdlhw -x 1024 -y 768 & PID=$!; sleep 2; DISPLAY=:0 xdotool search --name "VNDS" windowactivate --sync; sleep 0.5; DISPLAY=:0 scrot -u -o /home/radxa/Games/VNDS/app/check.png; kill $PID`
 <br>4. **Визуальная проверка и логирование:**
-<br>   - Вызови: `ai-look /home/radxa/Games/VNDS/app/check.png "Проверь: 1) видны ли спрайты персонажей полностью (не прижаты ли к правому краю)? 2) нормальные ли отступы у текста и помещается ли весь текст в окно?"`
-<br>   - Повторяй правки кода и проверку скриншота, пока `ai-look` не подтвердит, что и спрайты, и текст отображаются корректно.
+<br>   - Вызови: `ai-look /home/radxa/Games/VNDS/app/check.png "Проверь: 1) стоит ли спрайт персонажа с логотипом по центру экрана (с небольшим отступом слева ~50px в масштабе 256x192), а не уехал ли вправо за край? 2) компактные ли отступы у трёх строк текста?"`
+<br>   - Повторяй правки кода и проверку скриншота, пока `ai-look` не подтвердит, что и спрайт, и текст стоят ровно.
 <br>   - Запиши отчёт о всех итерациях в `/home/radxa/Games/VNDS/app/AI_WORKLOG.md`.
 <br>EOF
+<br><br>
 
+Я добавил в main.scr тестовый спрайт STK_T01.png (50, 0) и текст, а в AGENTS.md убрал лишние клики и добавил удаление save.scr перед запуском. Перечитай AGENTS.md, почини позиционирование спрайтов и отступы текста в исходниках, проверь через скриншот + ai-look и запиши отчёт в AI_WORKLOG.md.
 
-Прочитай обновлённый AGENTS.md. Теперь ai-look исправлен, а команда запуска сама пролистывает диалог до появления спрайтов и текста. Найди в исходниках (src/ и platform/src/), почему при разрешении 1024x768 спрайты уезжают вправо и почему у текста огромные отступы, исправь это и проверь по скриншоту.
 
 
   
