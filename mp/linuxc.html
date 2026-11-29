@@ -4,11 +4,12 @@
 
 1<br>
 
-sudo sed -i 's|"http://192.168.1"|"http://192.168.1" + ".144:11434/api/generate"|g' /usr/local/bin/ai-look
-<br>ai-look ~/Games/VNDS/app/check.png
-  
+sudo sed -i 's/"Опиши скриншот"/"Describe this game window screenshot in detail: where is the character sprite located, is it cut off on the right edge, and how is the text spaced and aligned?"/g' /usr/local/bin/ai-look
 <br>
-Я исправил полный IP и порт 11434 в /usr/local/bin/ai-look. Продолжай проверку check.png и доделывай задачу.
+sed -i 's|ai-look /home/radxa/Games/VNDS/app/check.png .*|ai-look /home/radxa/Games/VNDS/app/check.png "Check the game window screenshot: 1) Is the character sprite centered properly or cut off on the right edge? 2) Are the 3 lines of text properly spaced and fitting inside the window?"|g' ~/Games/VNDS/app/AGENTS.md
+
+<br>
+ai-look починен и работает с Firebat A8. Перечитай AGENTS.md, запусти проверку скриншота через ai-look и доводи код в src/ и platform/src/ до тех пор, пока спрайт и текст не встанут ровно.
 
   
   
